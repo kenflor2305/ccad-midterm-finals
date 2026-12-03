@@ -5,6 +5,7 @@ import { type BreadcrumbItem } from '@/types';
 import { Head, Link } from '@inertiajs/react';
 import { Plus, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { formatLocalDateTime } from '@/lib/date';
 
 interface AdoptionRow {
     id: number;
@@ -140,7 +141,7 @@ export default function AdoptionIndex({ adoptions }: AdoptionIndexProps) {
                                                 {adoption.shelter_animal?.animal_type} · {adoption.shelter_animal?.microchip_id}
                                             </div>
                                         </td>
-                                        <td className="text-muted-foreground px-5 py-4 whitespace-nowrap">{adoption.adoption_date ?? '—'}</td>
+                                        <td className="text-muted-foreground px-5 py-4 whitespace-nowrap">{formatLocalDateTime(adoption.adoption_date)}</td>
                                         <td className="px-5 py-4 text-right font-medium whitespace-nowrap tabular-nums">
                                             ${Number(adoption.adoption_fee).toFixed(2)}
                                         </td>

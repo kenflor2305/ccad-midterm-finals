@@ -5,6 +5,7 @@ import { type BreadcrumbItem } from '@/types';
 import { Head, Link, router } from '@inertiajs/react';
 import { CheckCircle2, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { formatLocalDateTime } from '@/lib/date';
 
 interface ShelterAnimal {
     id: number;
@@ -25,23 +26,6 @@ interface ShelterAnimalsIndexProps {
 }
 
 const breadcrumbs: BreadcrumbItem[] = [{ title: 'Shelter Animals', href: '/shelter-animals' }];
-const intakeDateFormatter = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'Asia/Manila',
-    month: 'short',
-    day: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h12',
-});
-
-const formatIntakeDate = (value: string) => {
-    const parts = intakeDateFormatter.formatToParts(new Date(value));
-    const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((item) => item.type === type)!.value;
-
-    return `${part('month')}, ${part('day')}, ${part('year')} – ${part('hour')}:${part('minute')} ${part('dayPeriod')}`;
-};
-
 const paginationLabel = (label: string) =>
     label
         .replace(/<[^>]*>/g, '')
@@ -158,7 +142,7 @@ export default function ShelterAnimalsIndex({ animals, success }: ShelterAnimals
                                             <p className="text-muted-foreground text-xs">{animal.animal_type}</p>
                                         </td>
                                         <td className="px-5 py-4 font-mono text-xs">{animal.microchip_id}</td>
-                                        <td className="text-muted-foreground px-5 py-4 whitespace-nowrap">{formatIntakeDate(animal.intake_date)}</td>
+                                        <td className="text-muted-foreground px-5 py-4 whitespace-nowrap">{formatLocalDateTime(animal.intake_date)}</td>
                                         <td className="px-5 py-4">
                                             <Badge variant="outline">{animal.spay_neuter_status}</Badge>
                                         </td>
